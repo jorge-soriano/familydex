@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: sans-serif; background: #f8f7f4; color: #2c2c2a; margin: 0; padding: 24px; }
+  h2 { font-size: 18px; font-weight: 500; margin: 0 0 20px; color: #2c2c2a; }
+  #erd { width: 100%; overflow-x: auto; }
+  .mermaid { background: transparent; }
+</style>
+</head>
+<body>
+<h2>Modelo de datos — FamilyDex</h2>
+<div id="erd" class="mermaid">
+erDiagram
+  Family ||--o{ AppUser : "tiene"
+  AppUser ||--o{ Task : "asignada a"
+  AppUser ||--o{ Transaction : "registra"
+  AppUser ||--o{ RewardRequest : "solicita"
+  AppUser ||--|| ChildProfile : "tiene"
+  ChildProfile ||--o{ CaughtPokemon : "ha atrapado"
+  CaughtPokemon }o--|| Pokemon : "es de tipo"
+  Task ||--o{ Transaction : "genera"
+  Task }o--|| TaskSeries : "pertenece a"
+  RewardRequest }o--|| Reward : "es de"
+  RewardRequest ||--o{ Transaction : "genera"
+  Family ||--o{ Reward : "define"
+
+  Family {
+    uuid id PK
+    string name
+    timestamp created_at
+  }
+  AppUser {
+    uuid id PK
+    uuid family_id FK
+    string username
+    string email
+    string password_hash
+    string role
+    bool is_active
+    timestamp created_at
+  }
+  ChildProfile {
+    uuid id PK
+    uuid user_id FK
+    int coins
+    int xp
+    string display_name
+    string avatar_color
+  }
+  Task {
+    uuid id PK
+    uuid assigned_to FK
+    uuid series_id FK
+    string title
+    string description
+    string type
+    int coins_reward
+    int xp_reward
+    string status
+    date due_date
+    timestamp created_at
+  }
+  TaskSeries {
+    uuid id PK
+    uuid family_id FK
+    string frequency
+    string days_of_week
+    bool is_active
+  }
+  Transaction {
+    uuid id PK
+    uuid child_id FK
+    uuid task_id FK
+    uuid reward_request_id FK
+    string type
+    int coins_delta
+    int xp_delta
+    string description
+    timestamp created_at
+  }
+  Reward {
+    uuid id PK
+    uuid family_id FK
+    string name
+    string description
+    int coin_cost
+    bool is_active
+    timestamp created_at
+  }
+  RewardRequest {
+    uuid id PK
+    uuid child_id FK
+    uuid reward_id FK
+    string status
+    string rejection_reason
+    int coins_reserved
+    timestamp created_at
+  }
+  Pokemon {
+    uuid id PK
+    int pokedex_number
+    string name
+    string type1
+    string type2
+    string pokedex_description
+    int evolution_chain_id
+    int evolution_order
+    int evolves_to_pokedex_number
+    int evolves_at_level
+    string evolution_trigger
+    int unlock_xp
+  }
+  CaughtPokemon {
+    uuid id PK
+    uuid child_id FK
+    uuid pokemon_id FK
+    bool is_active
+    int pokemon_xp
+    timestamp caught_at
+  }
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.12.0/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    er: { diagramPadding: 20, layoutDirection: 'TB', minEntityWidth: 100, minEntityHeight: 75, entityPadding: 15 },
+    themeVariables: {
+      background: '#f8f7f4',
+      primaryColor: '#e6f1fb',
+      primaryBorderColor: '#185fa5',
+      primaryTextColor: '#2c2c2a',
+      lineColor: '#73726c',
+      fontSize: '13px',
+      fontFamily: 'sans-serif',
+    }
+  });
+</script>
+</body>
+</html>
