@@ -31,7 +31,7 @@ Cada hijo tiene su espacio completamente independiente: sin rankings ni comparat
 | **Repositorio frontend** | https://github.com/jorge-soriano/familydex-frontend |
 | **Repositorio API** | https://github.com/jorge-soriano/familydex-api |
 | **Slides** | https://docs.google.com/presentation/d/1SKDx9p-e200yMzga2fgRTtdLBQLQrhmRlkzdlVgTQ8g/present |
-| **Vídeo** | _[pendiente]_ |
+| **Vídeo** | https://drive.google.com/file/d/16PWplUsG4pnmcVgZNN1InrsAR_pwR_XY/view |
 
 ---
 
@@ -41,7 +41,7 @@ Cada hijo tiene su espacio completamente independiente: sin rankings ni comparat
 |---|---|---|---|
 | `padre@demo.com` | `Demo1234` | Admin | Vista completa del panel de padre |
 | `lucas` | `lucas123` | Child | 11 000 XP · Charmander listo para evolucionar · 2 capturas pendientes |
-| `sofia` | `sofia123` | Child | 3 200 XP · Pikachu nivel 14 |
+| `sofia` | `sofia123` | Child | 3 200 XP · Pokémon inicial por elegir |
 
 ---
 
